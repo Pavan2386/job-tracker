@@ -34,29 +34,15 @@ Needs Node.js 20.6+ and MongoDB (local or Atlas).
     npm run dev                # open http://localhost:5173
 
 ## Testing
-`cd server && npm test`. To include the database workflow, use a disposable database:
-
-    MONGO_URI_TEST=mongodb://127.0.0.1:27017/jobtracker_test npm test
-
-Initial check: 5 validation and routing tests passed, the database test was skipped (no MongoDB available), and the client production build succeeded. The UI has not been tried in a browser.
 
 ## Known limitations
-- No authentication: anyone who can reach the API can change the data. Run it locally only.
-- No pagination, and search is not debounced.
-- No frontend tests.
-- The development proxy is the only client-to-API setup; production hosting is not configured.
 
 ## Screenshots
-_TODO: add the list view, the edit form and a validation or connection error._
 
-## AI development experience
-The initial code, tests and README were generated with Claude (Anthropic).
+
+## AI development experienc
 
 ### Code0 activities
-_TODO: complete after doing each activity. Record only what actually happened._
+
 
 | Task | How Code0 helped | What I verified | Outcome |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
