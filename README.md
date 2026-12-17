@@ -38,11 +38,18 @@ Needs Node.js 20.6+ and MongoDB (local or Atlas).
 ## Known limitations
 
 ## Screenshots
+![Application list](screenshots/list.png)
+![Edit form](screenshots/edit.png)
+![Debounced search](screenshots/debounce.png)
 
-
-## AI development experienc
-
-### Code0 activities
-
+## AI development experience
+The initial code, tests and README were generated with Claude (Anthropic).
+I then used Code0 (CodeZero) with GitHub Copilot for the tasks below.
 
 | Task | How Code0 helped | What I verified | Outcome |
+|---|---|---|---|
+| Understand the add flow | Traced the form to MongoDB | Checked the named files | Understood the request flow |
+| Debounce search | Planned and added a 300ms delay | One request for a quickly typed search | Fewer API calls |
+| Fix edit form after delete | Found the cause and fixed `App.jsx` | Deleting the edited entry resets the form | Stale form bug fixed |
+
+Setup issue: Code0 first failed to connect to Copilot CLI. Switching to the standalone CLI install and restarting resolved it.
