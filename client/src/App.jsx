@@ -65,7 +65,11 @@ export default function App() {
       {loading ? <p>Loading…</p> : (
         <ApplicationList items={items} onEdit={setEditing}
           onStatus={(id, status) => run(() => api.update(id, { status }))}
-          onDelete={(a) => window.confirm(`Delete ${a.company}?`) && run(() => api.remove(a._id))} />
+          onDelete={async (a) => {
+            if (!window.confirm(`Delete ${a.company}?`)) return;
+            const ok = await run(() => api.remove(a._id));
+            if (ok && editing?._id === a._id) setEditing(null);
+          }} />
       )}
     </main>
   );
