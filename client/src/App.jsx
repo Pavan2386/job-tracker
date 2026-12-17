@@ -6,11 +6,19 @@ import ApplicationList, { STATUSES } from './components/ApplicationList.jsx';
 export default function App() {
   const [items, setItems] = useState([]);
   const [filter, setFilter] = useState({ q: '', status: '' });
+  const [search, setSearch] = useState('');
   const [editing, setEditing] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [version, setVersion] = useState(0);
   const reload = useCallback(() => setVersion((v) => v + 1), []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setFilter((current) => current.q === search ? current : { ...current, q: search });
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   useEffect(() => {
     let stale = false; // ignore responses that arrive out of order
@@ -46,8 +54,8 @@ export default function App() {
         onCancel={() => setEditing(null)} />
       {error && <p role="alert">{error}</p>}
       <div className="row">
-        <input aria-label="Search" placeholder="Search company or role" value={filter.q}
-          onChange={(e) => setFilter({ ...filter, q: e.target.value })} />
+        <input aria-label="Search" placeholder="Search company or role" value={search}
+          onChange={(e) => setSearch(e.target.value)} />
         <select aria-label="Filter by status" value={filter.status}
           onChange={(e) => setFilter({ ...filter, status: e.target.value })}>
           <option value="">All statuses</option>
